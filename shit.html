@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        #slider {
+            pointer-events: none;
+        }
+
+        #output {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <input type="range" id="slider" min="0" max="100" value="0">
+    <button id="button">Go</button>
+    <p id="output"></p>
+</body>
+<script>
+    let sliderInput = document.getElementById("slider");
+    let buttonInput = document.getElementById("button");
+    let textOutput = document.getElementById("output");
+    let value;
+
+    buttonInput.addEventListener("click", (event) => {
+        if (buttonInput.innerText == "Go") {
+            value = 0;
+            buttonInput.innerText = "Stop";
+            sliderLoop();
+        } else {
+            buttonInput.innerText = "Go";
+            textOutput.innerText = value + "% Volume";
+            value = 100;
+        }
+    });
+
+
+    function sliderLoop() {
+        if (value < 100) {
+            value ++;
+            sliderInput.value = value;
+            setTimeout(sliderLoop, 5);
+        } else {
+            sliderInput.value = 0;
+            buttonInput.innerText = "Go";
+        }
+    }
+</script>
+</html>

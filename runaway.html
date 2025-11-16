@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        * {            
+            cursor: none;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-image: radial-gradient(rgb(194, 194, 194) 2px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        button {
+            width: 150px;
+            height: fit-content;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 20px;
+            background-color: rgb(114, 215, 114);
+            border: 0;
+            padding: 10px;
+            border-radius: 1000px;
+            transition: transform 500ms;
+        }
+
+        /* button:hover {
+            background-color: rgb(86, 177, 86);
+        } */
+
+        .cursor {
+            background-image: url('mouse.png');
+            background-size: 20px 20px;
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <button id="button">Press to Start.</button>
+</body>
+<script>
+    let mode = "glass";
+
+    let button = document.getElementById("button");
+    let cursorImage = document.createElement("div");
+    cursorImage.classList.add("cursor");
+    document.body.appendChild(cursorImage);
+    let mousePos = [0,0];
+    document.addEventListener("mousemove", (event) => {
+        let newX = event.clientX;
+        let newY = event.clientY;
+        if (mode === "glass") {
+            let buttonBounds = button.getBoundingClientRect();
+            const distance = distBetween(event.clientX, event.clientY, buttonBounds.x + buttonBounds.width/2, buttonBounds.y + buttonBounds.height / 2);
+            const newDist = distance > 150 ? distance : 150;
+            const angle = Math.atan2(buttonBounds.y + buttonBounds.height / 2 - event.clientY, buttonBounds.x + buttonBounds.width / 2 - event.clientX);
+            newX = document.body.clientWidth - (buttonBounds.x + Math.cos(angle) * newDist)- 75;
+            newY = document.body.clientHeight -( buttonBounds.y + Math.sin(angle) * newDist)- 25;       
+        } else if (mode === "dodge") {
+            let buttonBounds = button.getBoundingClientRect();
+            const distance = distBetween(event.clientX, event.clientY, buttonBounds.x + buttonBounds.width/2, buttonBounds.y + buttonBounds.height / 2);
+            if (distance < 150) {
+                
+            }
+        }
+
+        cursorImage.style.left = newX + "px";
+        cursorImage.style.top = newY + "px";
+    });
+
+    function distBetween(x1,y1,x2,y2) {
+        let dx = x2 - x1;
+        let dy = y2 - y1;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+</script>
+</html>
